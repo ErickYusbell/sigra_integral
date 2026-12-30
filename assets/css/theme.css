@@ -1,0 +1,380 @@
+/* SIGRA - Sistema visual institucional
+   Paleta: azul petróleo, ocre municipal y papel cálido.
+   Tipografía: Archivo (títulos) + Public Sans (interfaz). */
+
+:root {
+    --sigra-ink: #12333b;
+    --sigra-ink-deep: #0a242a;
+    --sigra-paper: #f7f5f0;
+    --sigra-line: #e3e0d7;
+    --sigra-accent: #b9852a;
+    --sigra-accent-soft: #f5e9cc;
+    --sigra-muted: #5f5d55;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--sigra-paper);
+    color: #232320;
+    font-feature-settings: 'ss01' 1;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: Archivo, 'Public Sans', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+}
+
+h1 { letter-spacing: -0.025em; }
+
+::selection {
+    background: #d8e8ea;
+    color: var(--sigra-ink-deep);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #c9c4b8 transparent;
+}
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #c9c4b8; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Barra lateral ---------- */
+aside .sidebar-link {
+    border-left: 3px solid transparent;
+    color: #c7d4d6;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+aside .sidebar-link:hover {
+    background-color: rgba(255, 255, 255, .06);
+    color: #ffffff;
+}
+
+aside .sidebar-link.active-link {
+    background-color: rgba(255, 255, 255, .09);
+    border-left-color: var(--sigra-accent);
+    color: #ffffff;
+}
+
+aside .sidebar-link i {
+    opacity: .82;
+    font-size: .95rem;
+}
+
+aside .sidebar-link.active-link i { opacity: 1; }
+
+.sidebar-section {
+    color: #7fa0a6;
+    letter-spacing: .14em;
+}
+
+.brand-block {
+    background: var(--sigra-ink-deep);
+}
+
+.brand-wordmark {
+    font-family: Archivo, sans-serif;
+    letter-spacing: .06em;
+}
+
+.brand-mark {
+    background: var(--sigra-accent);
+    color: var(--sigra-ink-deep);
+}
+
+.sidebar-footer {
+    background: #082026;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+/* ---------- Cabecera superior ---------- */
+.topbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--sigra-line);
+}
+
+.topbar .crumb {
+    color: #7c7a70;
+    letter-spacing: .01em;
+}
+
+.topbar #page-title {
+    font-family: Archivo, sans-serif;
+    letter-spacing: -.01em;
+    text-transform: none;
+}
+
+.topbar .date-chip {
+    color: #7c7a70;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    font-size: .7rem;
+}
+
+/* ---------- Tarjetas KPI ---------- */
+.kpi-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    background: #ffffff;
+    border: 1px solid var(--sigra-line);
+    border-radius: 8px;
+    padding: 1.05rem 1.1rem 1.05rem 1.25rem;
+    overflow: hidden;
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: #2b616c;
+}
+
+.kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: #eef5f6;
+    color: #2b616c;
+    font-size: .95rem;
+}
+
+.kpi-label {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #7c7a70;
+}
+
+.kpi-value {
+    margin-top: .2rem;
+    font-family: Archivo, sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #232320;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-note {
+    margin-top: .15rem;
+    font-size: .7rem;
+    color: #8c8a80;
+}
+
+.kpi-gold::before { background: var(--sigra-accent); }
+.kpi-gold .kpi-icon { background: #fbf6ea; color: #9a6a1f; }
+
+.kpi-green::before { background: #2f6244; }
+.kpi-green .kpi-icon { background: #eef5f0; color: #2f6244; }
+
+.kpi-red::before { background: #99322b; }
+.kpi-red .kpi-icon { background: #fbefee; color: #99322b; }
+
+.kpi-slate::before { background: #4a5d6b; }
+.kpi-slate .kpi-icon { background: #f2f4f6; color: #4a5d6b; }
+
+/* ---------- Tablas ---------- */
+main table {
+    font-variant-numeric: tabular-nums;
+}
+
+main table thead th {
+    letter-spacing: .045em;
+    font-weight: 600;
+}
+
+main table tbody tr {
+    transition: background-color .12s ease;
+}
+
+/* ---------- Etiquetas ---------- */
+main span.rounded-full:not(.absolute),
+main .badge {
+    border-radius: 3px;
+    letter-spacing: .02em;
+}
+
+main .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: .72rem;
+    font-weight: 600;
+}
+
+/* ---------- Controles ---------- */
+input, select, textarea {
+    font-family: inherit;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #a3a095;
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid #2b616c;
+    outline-offset: 2px;
+}
+
+details > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+details > summary::-webkit-details-marker { display: none; }
+
+/* ---------- Leaflet ---------- */
+.leaflet-container {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    background: #e9edee;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 6px;
+    box-shadow: 0 8px 20px -12px rgba(24, 35, 38, .3);
+}
+
+.leaflet-container a {
+    color: #244e58;
+}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+body.h-screen {
+    height: 100dvh;
+}
+
+.sidebar-drawer {
+    box-shadow: 0 0 0 0 transparent;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+@media (max-width: 1023px) {
+    .sidebar-drawer:not(.-translate-x-full) {
+        box-shadow: 12px 0 32px -18px rgba(10, 36, 42, .45);
+    }
+    main table {
+        font-size: .82rem;
+    }
+    main .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+    main h1 {
+        font-size: 1.45rem;
+        line-height: 1.25;
+    }
+    main button,
+    main a[class*="py-2"] {
+        min-height: 42px;
+    }
+}
+
+/* Acciones táctiles del modo campo */
+.campo-acciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.campo-acciones a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 76px;
+    border: 1px solid var(--sigra-line);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--sigra-ink);
+    font-size: .78rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.campo-acciones a i {
+    font-size: 1.1rem;
+    color: #2b616c;
+}
+
+.campo-acciones a:active {
+    background: #eef3f3;
+}
+
+.campo-acciones a.principal {
+    background: var(--sigra-ink);
+    border-color: var(--sigra-ink);
+    color: #ffffff;
+}
+
+.campo-acciones a.principal i {
+    color: #f0cd8e;
+}
+
+.campo-via {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--sigra-line);
+}
+
+.campo-via:last-child {
+    border-bottom: 0;
+}
+
+.campo-via p {
+    font-weight: 600;
+    color: #232320;
+    font-size: .9rem;
+    line-height: 1.3;
+}
+
+.campo-via span {
+    display: block;
+    font-size: .74rem;
+    color: var(--sigra-muted);
+    margin-top: 3px;
+}
+
+.campo-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 6px;
+    background: #2b616c;
+    color: #ffffff;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.campo-btn.hecho {
+    background: transparent;
+    color: #2f7a4f;
+    padding: 0 10px;
+    font-size: 1.05rem;
+}
+
+.campo-btn:active {
+    background: var(--sigra-ink);
+}

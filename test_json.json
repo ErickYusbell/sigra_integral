@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","method":"call","params":{"service":"object","method":"execute_kw","args":["sigra_odoo",2,"admin","ir.model","search_read",[["state","=","installed"]],{"fields":["model","name"],"limit":5}]},"id":1}

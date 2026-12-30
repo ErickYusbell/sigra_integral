@@ -1,0 +1,7 @@
+.git
+docs
+tools
+*.md
+*.sql
+mysql
+xampp
